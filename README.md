@@ -2,7 +2,7 @@
 
 Ein kleiner, inoffizieller RSS-Podcast-Feed für die Hörspielreihe **Philip Maloney** von SRF.
 
-Das Projekt befindet sich aktuell im vollständigen Rewrite und wird von Grund auf neu aufgebaut.
+Der Feed und die begleitende Website werden mit GitHub Actions erzeugt und über GitHub Pages veröffentlicht.
 
 ## Ziel
 
@@ -21,7 +21,7 @@ Das Projekt soll einen öffentlich abonnierbaren Podcast-Feed erzeugen, der:
 - keine Veränderung oder Neukodierung der Audiodateien
 - keine Datenbank
 - kein eigener Server
-- keine Benutzeroberfläche
+- keine lokal zu installierende Desktop-App
 - keine Unterstützung weiterer Podcasts
 - Playwright nur als Fallback
 - kleine, klar getrennte Python-Module
@@ -44,28 +44,32 @@ Vorschaufolgen ohne Audio erscheinen noch nicht im Feed und werden bei späteren
 
 Folgen bleiben höchstens 365 Tage ab ihrem SRF-Veröffentlichungsdatum im Feed.
 
-## Geplante Technik
+## Feed abonnieren
 
-- Python 3.12
-- `httpx`
-- Playwright
-- pytest
-- Ruff
-- uv
-- GitHub Actions
-- GitHub Pages
+Die [Feed-Adresse](https://irwitzer.github.io/PhilipMaloney-feed/feed.xml) in einer Podcast-App als RSS-Abonnement hinzufügen. Auf der [Website](https://irwitzer.github.io/PhilipMaloney-feed/) gibt es weitere Informationen.
 
-## Projektstruktur
+## Lokal prüfen
 
-```text
-src/maloney_feed/
-├── main.py
-├── config.py
-├── models.py
-├── srf.py
-├── feed.py
-└── validation.py
+Python 3.12 und uv verwenden. Im Projektstamm ausführen.
 
-tests/
-public/
-.github/workflows/
+```sh
+uv sync --locked --dev
+uv run --frozen pytest
+uv run --frozen ruff check .
+```
+
+Für einen echten Abruf von SRF benötigt das Skript Netzwerkzugriff. Der folgende Aufruf ersetzt die lokale Datei `public/feed.xml`. Die Validierung prüft den erzeugten Feed.
+
+```sh
+uv run --frozen python scripts/build-feed.py
+uv run --frozen python scripts/validate-feed.py
+```
+
+## Aufbau
+
+- `src/maloney_feed/` enthält den SRF-Abruf, die Episodenprüfung und die Feed-Erzeugung.
+- `public/` enthält die Website, Bilder und den Feed.
+- `tests/` enthält die automatisierten Prüfungen.
+- [GitHub Actions](.github/workflows/update-feed.yml) prüft den Code, baut den Feed und veröffentlicht den Inhalt von `public/`.
+
+Änderungen stehen im [Changelog](CHANGELOG.md). Für Entwicklungsaufgaben gelten die [Projektregeln](AGENTS.md).
