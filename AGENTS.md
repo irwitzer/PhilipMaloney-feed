@@ -18,6 +18,6 @@ $env:PYTEST_ADDOPTS = '-p no:cacheprovider'
 $env:TEMP = $env:TMP = $work
 ```
 
-- Vor dem Ersetzen oder Entfernen einer Grafik unter public prüfen, ob der bisherige Inhalt in ../Local/ShadowAssets gesichert ist. Fehlende Varianten vorläufig in CodexWork sichern. Local nur mit ausdrücklicher Zustimmung ändern.
+- Im Codex_DB-Aufbau vor dem Ersetzen oder Entfernen einer Grafik unter public und nach jeder Asset-Änderung ../Local/ShadowAssets gemäß Codex-Master abgleichen. Nur neue Varianten ergänzen und Zuordnung.csv verlustfrei pflegen. Bei fehlendem Zugriff in CodexWork zwischensichern und melden. Sonstige Änderungen in Local erfordern ausdrückliche Zustimmung.
 - Tests und Ruff gemäß README ausführen. Für lokale Vorschauen eine isolierte Kopie verwenden. Der Live-Build überschreibt public/feed.xml und braucht Netzwerkzugriff.
 - README aktuell halten und relevante Änderungen in der einzigen CHANGELOG.md sammeln. Keine eigenen Berichtsdateien im Repo anlegen.
